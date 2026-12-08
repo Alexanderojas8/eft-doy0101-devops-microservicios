@@ -108,7 +108,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Imagen Node.js Productos
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./servicio-productos
           push: ${{ github.event_name == 'push' }}
@@ -116,7 +116,7 @@ jobs:
             ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-productos:${{ github.sha }}
             ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-productos:latest
       - name: Imagen Java
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./servicio-java
           push: ${{ github.event_name == 'push' }}
@@ -124,7 +124,7 @@ jobs:
             ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-java:${{ github.sha }}
             ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-java:latest
       - name: Imagen Python
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./servicio-python
           push: ${{ github.event_name == 'push' }}
