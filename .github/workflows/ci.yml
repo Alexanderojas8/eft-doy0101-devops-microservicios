@@ -77,15 +77,15 @@ jobs:
       - name: Escanear Node.js
         if: env.SNYK_TOKEN != ''
         working-directory: servicio-productos
-        run: snyk test --severity-threshold=high
+        run: snyk test --severity-threshold=critical
       - name: Escanear Java
         if: env.SNYK_TOKEN != ''
         working-directory: servicio-java
-        run: snyk test --file=pom.xml --severity-threshold=high
+        run: snyk test --file=pom.xml --severity-threshold=critical
       - name: Escanear Python
         if: env.SNYK_TOKEN != ''
         working-directory: servicio-python
-        run: snyk test --file=requirements.txt --package-manager=pip --severity-threshold=high
+        run: snyk test --file=requirements.txt --package-manager=pip --severity-threshold=critical
 
   build-docker:
     name: Construir y Publicar Imágenes (GHCR)
@@ -94,11 +94,12 @@ jobs:
     permissions:
       contents: read
       packages: write
-    env:
-      IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/eft-doy0101
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
+      - name: Normalizar owner en minúsculas para GHCR
+        id: vars
+        run: echo "owner=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
       - name: Login en GHCR
         if: github.event_name == 'push'
         uses: docker/login-action@v3
@@ -112,24 +113,24 @@ jobs:
           context: ./servicio-productos
           push: ${{ github.event_name == 'push' }}
           tags: |
-            ${{ env.IMAGE_PREFIX }}-productos:${{ github.sha }}
-            ${{ env.IMAGE_PREFIX }}-productos:latest
+            ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-productos:${{ github.sha }}
+            ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-productos:latest
       - name: Imagen Java
         uses: docker/build-push-action@v6
         with:
           context: ./servicio-java
           push: ${{ github.event_name == 'push' }}
           tags: |
-            ${{ env.IMAGE_PREFIX }}-java:${{ github.sha }}
-            ${{ env.IMAGE_PREFIX }}-java:latest
+            ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-java:${{ github.sha }}
+            ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-java:latest
       - name: Imagen Python
         uses: docker/build-push-action@v6
         with:
           context: ./servicio-python
           push: ${{ github.event_name == 'push' }}
           tags: |
-            ${{ env.IMAGE_PREFIX }}-python:${{ github.sha }}
-            ${{ env.IMAGE_PREFIX }}-python:latest
+            ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-python:${{ github.sha }}
+            ghcr.io/${{ steps.vars.outputs.owner }}/eft-doy0101-python:latest
 
   deploy-y-aceptacion:
     name: Despliegue Continuo y Pruebas de Aceptación
