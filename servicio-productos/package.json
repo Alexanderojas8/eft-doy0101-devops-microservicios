@@ -10,5 +10,10 @@
   "license": "ISC",
   "dependencies": {
     "express": "^5.2.1"
+  },
+  "overrides": {
+    "body-parser": "^2.2.1",
+    "proxy-addr": "^2.0.8",
+    "qs": "^6.14.1"
   }
 }
