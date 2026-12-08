@@ -1,6 +1,6 @@
 services:
   servicio-java:
-    image: ghcr.io/alexanderojas8/devops-ep2-java:${IMAGE_TAG:-latest}
+    image: ghcr.io/alexanderojas8/eft-doy0101-java:${IMAGE_TAG:-latest}
     container_name: servicio-java
     ports:
       - "8080:8080"
@@ -11,7 +11,7 @@ services:
       - no-new-privileges:true
 
   servicio-python:
-    image: ghcr.io/alexanderojas8/devops-ep2-python:${IMAGE_TAG:-latest}
+    image: ghcr.io/alexanderojas8/eft-doy0101-python:${IMAGE_TAG:-latest}
     container_name: servicio-python
     ports:
       - "8000:8000"
