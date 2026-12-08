@@ -956,3 +956,4 @@ Durante el desarrollo de esta evaluación se utilizaron herramientas de Intelige
 Las sugerencias generadas mediante Inteligencia Artificial fueron revisadas durante el desarrollo antes de ser incorporadas al repositorio.
 
 El uso de estas herramientas se realizó como apoyo al proceso de desarrollo y aprendizaje.
+<!-- Hotfix v1.0.1: Corrige prefijo de imagenes GHCR en docker-compose.deploy.yml y trazabilidad GitFlow -->
